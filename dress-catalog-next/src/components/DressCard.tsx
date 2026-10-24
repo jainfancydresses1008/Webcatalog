@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import type { DressDto } from "@/lib/dress-types";
+import { SHOW_WATERMARK } from "@/lib/watermark-config";
 
 type ContactLinks = {
   whatsapp: string;
@@ -50,16 +51,16 @@ export default function DressCard({
                 className="select-none object-cover transition duration-500 group-hover:scale-105"
                 sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 16vw"
               />
-              {/* Watermark overlay */}
-
-              <Image
-                src="/watermark/jain-fancy-dresses-watermark.png"
-                alt=""
-                fill
-                aria-hidden="true"
-                className="pointer-events-none object-contain opacity-40 mix-blend-multiply"
-                sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 16vw"
-              />
+              {SHOW_WATERMARK && (
+                <Image
+                  src="/watermark/jain-fancy-dresses-watermark.png"
+                  alt=""
+                  fill
+                  aria-hidden="true"
+                  className="pointer-events-none object-contain opacity-40 mix-blend-multiply"
+                  sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 16vw"
+                />
+              )}
             </>
           ) : (
             <div className="flex h-full items-center justify-center text-xs font-bold text-slate-400">
