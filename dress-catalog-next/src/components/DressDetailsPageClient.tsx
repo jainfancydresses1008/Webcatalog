@@ -22,7 +22,7 @@ export default function DressDetailsPageClient({
   const selectedSizeData =
     dress.sizes.find((size) => size.size === selectedSize) ?? dress.sizes[0];
 
-  const message = `Hello, I am interested in this dress.\nCategory: ${dress.categoryRef.name}\nSubcategory: ${dress.subcategory ?? ""}\nCharacter Name: ${dress.characterName}\nSelected Size: ${selectedSizeData?.size ?? ""}\nPrice: ₹${selectedSizeData?.price ?? ""}`;
+  const message = `Hello, I am interested in this dress.\nCategory: ${dress.categoryRef.name}\nSubcategory: ${dress.subcategory ?? ""}\nCharacter Name: ${dress.characterName}\nSelected Size: ${selectedSizeData?.size ?? ""}\nSelling Price: ₹${selectedSizeData?.price ?? ""}`;
   const encodedMessage = encodeURIComponent(message);
 
   return (

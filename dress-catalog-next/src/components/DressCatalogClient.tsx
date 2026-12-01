@@ -142,8 +142,7 @@ export default function DressCatalogClient({
     searchSubmitted ||
     Boolean(initialSearch?.trim());
 
-  const shopName =
-    process.env.NEXT_PUBLIC_SHOP_NAME || "Jain Fancy Dresses";
+  const shopName = process.env.NEXT_PUBLIC_SHOP_NAME || "Jain Fancy Dresses";
 
   const whatsappContactLink = `https://wa.me/${sellerPhone}?text=${encodeURIComponent(
     "Hello, I am interested in your fancy dress collection.",
@@ -249,10 +248,7 @@ export default function DressCatalogClient({
     }
 
     startTransition(() => {
-      router.push(
-        query ? `${pathname}?${query}` : pathname,
-        { scroll: false },
-      );
+      router.push(query ? `${pathname}?${query}` : pathname, { scroll: false });
     });
   }
 
@@ -265,8 +261,7 @@ export default function DressCatalogClient({
 
     const exactSuggestion = suggestions.find(
       (suggestion) =>
-        suggestion.value.trim().toLowerCase() ===
-        trimmedValue.toLowerCase(),
+        suggestion.value.trim().toLowerCase() === trimmedValue.toLowerCase(),
     );
 
     if (exactSuggestion) {
@@ -323,12 +318,7 @@ export default function DressCatalogClient({
       return;
     }
 
-    navigate(
-      nextSearch,
-      selectedCategory,
-      selectedSubcategory,
-      1,
-    );
+    navigate(nextSearch, selectedCategory, selectedSubcategory, 1);
   }
 
   useEffect(() => {
@@ -336,12 +326,7 @@ export default function DressCatalogClient({
     setSelectedSubcategory(initialSubcategory || "All");
     setSearchText(initialSearch || "");
     setSearchSubmitted(Boolean(initialSearch?.trim()));
-  }, [
-    initialCategory,
-    initialSubcategory,
-    initialSearch,
-    selectedCategoryId,
-  ]);
+  }, [initialCategory, initialSubcategory, initialSearch, selectedCategoryId]);
 
   useEffect(() => {
     const query = searchText.trim();
@@ -375,9 +360,7 @@ export default function DressCatalogClient({
           suggestions?: SearchSuggestion[];
         };
 
-        setSuggestions(
-          dedupeSuggestions(data.suggestions ?? []),
-        );
+        setSuggestions(dedupeSuggestions(data.suggestions ?? []));
       } catch (error) {
         if ((error as Error).name !== "AbortError") {
           setSuggestions([]);
@@ -411,12 +394,7 @@ export default function DressCatalogClient({
     setSuggestions([]);
     setSelectedSubcategory(value);
 
-    navigate(
-      searchText,
-      selectedCategory,
-      value,
-      1,
-    );
+    navigate(searchText, selectedCategory, value, 1);
   }
 
   useEffect(() => {
@@ -430,16 +408,13 @@ export default function DressCatalogClient({
 
       // Category-card pages scroll to the catalog section.
       // Category dress pages scroll to the first row of the dress grid.
-      const targetId =
-        selectedCategoryId !== null ? "dress-grid" : "catalog";
+      const targetId = selectedCategoryId !== null ? "dress-grid" : "catalog";
       const target = document.getElementById(targetId);
 
       if (target) {
         const headerOffset = 90;
         const top =
-          target.getBoundingClientRect().top +
-          window.scrollY -
-          headerOffset;
+          target.getBoundingClientRect().top + window.scrollY - headerOffset;
 
         window.scrollTo({
           top: Math.max(0, top),
@@ -487,10 +462,9 @@ export default function DressCatalogClient({
     }
 
     startTransition(() => {
-      router.push(
-        `${pathname}?categoryId=${categoryId}&page=1`,
-        { scroll: false },
-      );
+      router.push(`${pathname}?categoryId=${categoryId}&page=1`, {
+        scroll: false,
+      });
     });
   }
 
@@ -508,9 +482,8 @@ export default function DressCatalogClient({
 
   function selectedSizeFor(dress: DressDto) {
     return (
-      dress.sizes.find(
-        (size) => size.size === selectedSizes[dress.id],
-      ) ?? dress.sizes[0]
+      dress.sizes.find((size) => size.size === selectedSizes[dress.id]) ??
+      dress.sizes[0]
     );
   }
 
@@ -529,7 +502,7 @@ Category: ${dress.categoryRef.name}
 Subcategory: ${dress.subcategory ?? ""}
 Character Name: ${dress.characterName}
 Selected Size: ${selected?.size ?? ""}
-Price: ₹${selected?.price ?? ""}`;
+Selling Price: ₹${selected?.price ?? ""}`;
 
     const msg = encodeURIComponent(message);
 
@@ -544,27 +517,20 @@ Price: ₹${selected?.price ?? ""}`;
     };
   }
 
-  const firstItem =
-    total === 0 ? 0 : (page - 1) * pageSize + 1;
+  const firstItem = total === 0 ? 0 : (page - 1) * pageSize + 1;
 
-  const lastItem = Math.min(
-    page * pageSize,
-    total,
-  );
+  const lastItem = Math.min(page * pageSize, total);
 
   const pageNumbers = Array.from(
     { length: totalPages },
     (_, index) => index + 1,
   ).filter(
     (number) =>
-      number === 1 ||
-      number === totalPages ||
-      Math.abs(number - page) <= 2,
+      number === 1 || number === totalPages || Math.abs(number - page) <= 2,
   );
 
   return (
     <main className="min-h-screen overflow-hidden bg-[#fff9fc] text-slate-900">
-
       {/* ========================================================= */}
       {/* HERO - NO IMAGES                                         */}
       {/* ========================================================= */}
@@ -579,14 +545,12 @@ Price: ₹${selected?.price ?? ""}`;
         <div className="absolute left-1/2 top-32 h-64 w-64 -translate-x-1/2 rounded-full bg-yellow-200/25 blur-3xl" />
 
         <div className="relative mx-auto w-full max-w-7xl px-4 pb-2 pt-4 md:px-8 md:pb-3">
-
           {/* Announcement */}
           <div className="mb-2 overflow-hidden rounded-full bg-gradient-to-r from-pink-600 via-fuchsia-600 to-purple-700 px-4 py-2 text-white shadow-lg">
             <div className="animate-marquee whitespace-nowrap text-center text-sm font-black uppercase tracking-[0.18em]">
-              New school event collection available &#10024;
-              1000+ costumes for every occasion &#10024;
-              Wholesale and bulk orders available &#10024;
-              Best quality at affordable prices &#10024;
+              New school event collection available &#10024; 1000+ costumes for
+              every occasion &#10024; Wholesale and bulk orders available
+              &#10024; Best quality at affordable prices &#10024;
             </div>
           </div>
 
@@ -603,20 +567,36 @@ Price: ₹${selected?.price ?? ""}`;
         className="w-full px-4 pt-3 pb-10 md:px-8 md:pt-4 md:pb-14"
       >
         <div className="mx-auto max-w-7xl">
-
           {!isCategoryView ? (
             <>
-              {/* CATEGORY HEADING */}
-              <div className="mb-8 text-center">
+              <div className="mb-12 text-center md:mb-14">
+                {/* RENTAL OFFER */}
+                <div
+                  className="mx-auto mb-5 w-fit rounded-full border border-pink-200
+    bg-gradient-to-r from-pink-50 via-white to-pink-50
+    px-5 py-2 shadow-sm"
+                >
+                  <p className="whitespace-nowrap text-center text-sm font-bold tracking-wide text-pink-700 md:text-base">
+                    ✨ Dresses on Rent Starting at
+                    <span className="ml-2 text-xl font-black text-pink-600">
+                      ₹250
+                    </span>
+                    ✨
+                  </p>
+                </div>
+
+                {/* SECTION LABEL */}
                 <p className="text-sm font-bold uppercase tracking-[0.2em] text-pink-600">
                   Explore Collection
                 </p>
 
+                {/* MAIN HEADING */}
                 <h2 className="mt-1 text-3xl font-black tracking-tight text-slate-950 md:text-4xl">
                   Browse by category
                 </h2>
 
-                <p className="mx-auto mt-2 max-w-2xl text-sm text-slate-500 md:text-base">
+                {/* DESCRIPTION */}
+                <p className="mx-auto mt-3 max-w-2xl text-sm text-slate-500 md:text-base">
                   Select a category to view all available dresses in that
                   collection.
                 </p>
@@ -663,9 +643,10 @@ Price: ₹${selected?.price ?? ""}`;
                             {category.name}
                           </p>
                           <p className="mt-1 text-xs font-bold text-white/90 sm:text-sm">
-                            {category.dressCount ?? 0} {
-                              (category.dressCount ?? 0) === 1 ? "Dress" : "Dresses"
-                            }
+                            {category.dressCount ?? 0}{" "}
+                            {(category.dressCount ?? 0) === 1
+                              ? "Dress"
+                              : "Dresses"}
                           </p>
                         </div>
                       </div>
@@ -683,9 +664,7 @@ Price: ₹${selected?.price ?? ""}`;
                   <button
                     type="button"
                     disabled={page <= 1}
-                    onClick={() =>
-                      navigate("", "All", "All", page - 1)
-                    }
+                    onClick={() => navigate("", "All", "All", page - 1)}
                     className="rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-bold text-slate-700 shadow-sm transition hover:border-pink-300 hover:bg-pink-50 disabled:cursor-not-allowed disabled:opacity-40"
                   >
                     &#8592; Previous
@@ -694,31 +673,17 @@ Price: ₹${selected?.price ?? ""}`;
                   {pageNumbers.map((number, index) => {
                     const previous = pageNumbers[index - 1];
 
-                    const showGap =
-                      previous &&
-                      number - previous > 1;
+                    const showGap = previous && number - previous > 1;
 
                     return (
-                      <span
-                        key={number}
-                        className="flex items-center gap-2"
-                      >
+                      <span key={number} className="flex items-center gap-2">
                         {showGap && (
-                          <span className="px-1 text-slate-400">
-                            &#8230;
-                          </span>
+                          <span className="px-1 text-slate-400">&#8230;</span>
                         )}
 
                         <button
                           type="button"
-                          onClick={() =>
-                            navigate(
-                              "",
-                              "All",
-                              "All",
-                              number,
-                            )
-                          }
+                          onClick={() => navigate("", "All", "All", number)}
                           className={`h-10 min-w-10 rounded-full px-3 text-sm font-black transition ${
                             page === number
                               ? "bg-pink-600 text-white shadow-md"
@@ -734,14 +699,7 @@ Price: ₹${selected?.price ?? ""}`;
                   <button
                     type="button"
                     disabled={page >= totalPages}
-                    onClick={() =>
-                      navigate(
-                        "",
-                        "All",
-                        "All",
-                        page + 1,
-                      )
-                    }
+                    onClick={() => navigate("", "All", "All", page + 1)}
                     className="rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-bold text-slate-700 shadow-sm transition hover:border-pink-300 hover:bg-pink-50 disabled:cursor-not-allowed disabled:opacity-40"
                   >
                     Next &#8594;
@@ -753,7 +711,6 @@ Price: ₹${selected?.price ?? ""}`;
             <>
               {/* CATEGORY DRESS VIEW */}
               <div className="mb-8">
-
                 <button
                   type="button"
                   onClick={backToCategories}
@@ -779,7 +736,6 @@ Price: ₹${selected?.price ?? ""}`;
               {/* LOADING */}
               {isPending ? (
                 <div className="rounded-[2rem] border border-slate-100 bg-white px-6 py-16 text-center shadow-sm">
-
                   <div className="mx-auto h-10 w-10 animate-spin rounded-full border-4 border-pink-100 border-t-pink-600" />
 
                   <h3 className="mt-5 text-xl font-black text-slate-900">
@@ -789,13 +745,10 @@ Price: ₹${selected?.price ?? ""}`;
                   <p className="mt-2 text-sm text-slate-500">
                     Please wait while we load this collection.
                   </p>
-
                 </div>
               ) : dresses.length === 0 ? (
-
                 /* NO DRESSES */
                 <div className="rounded-[2rem] border border-dashed border-pink-200 bg-white px-6 py-16 text-center shadow-sm">
-
                   <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-pink-50 text-3xl">
                     &#128269;
                   </div>
@@ -807,17 +760,12 @@ Price: ₹${selected?.price ?? ""}`;
                   <p className="mt-2 text-sm text-slate-500">
                     This category does not have any matching dresses yet.
                   </p>
-
                 </div>
-
               ) : (
-
                 /* DRESS CARDS */
                 <div className="grid grid-cols-2 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6">
-
                   {dresses.map((dress) => {
-                    const selected =
-                      selectedSizeFor(dress);
+                    const selected = selectedSizeFor(dress);
 
                     return (
                       <div
@@ -828,12 +776,7 @@ Price: ₹${selected?.price ?? ""}`;
                           dress={dress}
                           selectedSize={selected?.size ?? ""}
                           selectedPrice={selected?.price ?? 0}
-                          onSizeChange={(size) =>
-                            updateSize(
-                              dress.id,
-                              size,
-                            )
-                          }
+                          onSizeChange={(size) => updateSize(dress.id, size)}
                           onView={() => {
                             window.setTimeout(() => {
                               setSelectedDress(dress);
@@ -844,7 +787,6 @@ Price: ₹${selected?.price ?? ""}`;
                       </div>
                     );
                   })}
-
                 </div>
               )}
 
@@ -854,7 +796,6 @@ Price: ₹${selected?.price ?? ""}`;
                   className="mt-10 flex flex-wrap items-center justify-center gap-2"
                   aria-label="Dress catalog pagination"
                 >
-
                   <button
                     type="button"
                     disabled={page <= 1}
@@ -872,23 +813,14 @@ Price: ₹${selected?.price ?? ""}`;
                   </button>
 
                   {pageNumbers.map((number, index) => {
-                    const previous =
-                      pageNumbers[index - 1];
+                    const previous = pageNumbers[index - 1];
 
-                    const showGap =
-                      previous &&
-                      number - previous > 1;
+                    const showGap = previous && number - previous > 1;
 
                     return (
-                      <span
-                        key={number}
-                        className="flex items-center gap-2"
-                      >
-
+                      <span key={number} className="flex items-center gap-2">
                         {showGap && (
-                          <span className="px-1 text-slate-400">
-                            &#8230;
-                          </span>
+                          <span className="px-1 text-slate-400">&#8230;</span>
                         )}
 
                         <button
@@ -909,7 +841,6 @@ Price: ₹${selected?.price ?? ""}`;
                         >
                           {number}
                         </button>
-
                       </span>
                     );
                   })}
@@ -929,7 +860,6 @@ Price: ₹${selected?.price ?? ""}`;
                   >
                     Next &#8594;
                   </button>
-
                 </nav>
               )}
             </>
@@ -943,9 +873,7 @@ Price: ₹${selected?.price ?? ""}`;
 
       <section className="px-4 pb-12 md:px-8">
         <div className="mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-gradient-to-r from-pink-600 via-fuchsia-600 to-purple-700 px-6 py-10 text-white shadow-xl ring-1 ring-white/40 md:px-12">
-
           <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
-
             <div>
               <p className="text-sm font-bold uppercase tracking-[0.2em] text-pink-100">
                 Need help choosing?
@@ -970,7 +898,6 @@ Price: ₹${selected?.price ?? ""}`;
             >
               <span className="inline-flex items-center gap-2">
                 Contact Us
-
                 <svg
                   viewBox="0 0 24 24"
                   className="h-4 w-4"
@@ -987,7 +914,6 @@ Price: ₹${selected?.price ?? ""}`;
                 </svg>
               </span>
             </button>
-
           </div>
         </div>
       </section>
@@ -1001,13 +927,9 @@ Price: ₹${selected?.price ?? ""}`;
         className="border-t border-pink-100 bg-gradient-to-b from-pink-50/40 via-white to-white px-4 py-14 md:px-8 md:py-16"
       >
         <div className="mx-auto max-w-7xl">
-
           <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-
             <div>
-
               <div className="inline-flex items-center gap-2 rounded-full border border-pink-100 bg-white px-4 py-2 text-xs font-black uppercase tracking-[0.18em] text-pink-600 shadow-sm">
-
                 <svg
                   viewBox="0 0 24 24"
                   className="h-4 w-4"
@@ -1016,7 +938,6 @@ Price: ₹${selected?.price ?? ""}`;
                 >
                   <path d="M12 2.5l2.95 5.98 6.6.96-4.78 4.66 1.13 6.58L12 17.57l-5.9 3.1 1.13-6.58-4.78-4.66 6.6-.96L12 2.5z" />
                 </svg>
-
                 Google Reviews
               </div>
 
@@ -1028,19 +949,13 @@ Price: ₹${selected?.price ?? ""}`;
                 See what customers have shared about their experience with{" "}
                 {shopName}.
               </p>
-
             </div>
 
             <div className="flex items-center gap-4 rounded-[1.5rem] border border-pink-100 bg-white px-5 py-4 shadow-lg shadow-pink-100/40">
-
               <div className="text-center">
-
-                <div className="text-3xl font-black text-slate-950">
-                  4.8
-                </div>
+                <div className="text-3xl font-black text-slate-950">4.8</div>
 
                 <div className="mt-1 flex justify-center gap-0.5 text-amber-400">
-
                   {[1, 2, 3, 4, 5].map((star) => (
                     <svg
                       key={star}
@@ -1052,43 +967,32 @@ Price: ₹${selected?.price ?? ""}`;
                       <path d="M12 2.5l2.95 5.98 6.6.96-4.78 4.66 1.13 6.58L12 17.57l-5.9 3.1 1.13-6.58-4.78-4.66 6.6-.96L12 2.5z" />
                     </svg>
                   ))}
-
                 </div>
 
                 <p className="mt-1 text-xs font-bold text-slate-400">
                   Google rating
                 </p>
-
               </div>
 
               <div className="h-12 w-px bg-slate-100" />
 
               <div>
-
-                <p className="text-xl font-black text-slate-900">
-                  100+
-                </p>
+                <p className="text-xl font-black text-slate-900">100+</p>
 
                 <p className="text-xs font-semibold text-slate-400">
                   customer reviews
                 </p>
-
               </div>
-
             </div>
-
           </div>
 
           <div className="mt-9 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-
             {mockGoogleReviews.map((review) => (
               <article
                 key={review.id}
                 className="group relative overflow-hidden rounded-[1.75rem] border border-slate-100 bg-white p-6 shadow-md transition duration-300 hover:-translate-y-1 hover:shadow-xl"
               >
-
                 <div className="absolute right-5 top-5 text-pink-100 transition group-hover:text-pink-200">
-
                   <svg
                     viewBox="0 0 24 24"
                     className="h-9 w-9"
@@ -1097,19 +1001,14 @@ Price: ₹${selected?.price ?? ""}`;
                   >
                     <path d="M7.2 5.5C4.88 5.5 3 7.38 3 9.7v.55c0 2.32 1.88 4.2 4.2 4.2h.55c.2 0 .4-.02.59-.04C8.05 16.56 6.58 18.1 5 19.5l2.1 1.7c2.67-2.15 4.55-4.3 5.65-6.45.78-1.53 1.15-3.06 1.15-4.6C13.9 7.58 11.18 5.5 7.2 5.5Zm9.8 0c-2.32 0-4.2 1.88-4.2 4.2v.55c0 2.32 1.88 4.2 4.2 4.2h.55c.2 0 .4-.02.59-.04-1.09 2.15-2.56 3.69-4.14 5.09l2.1 1.7c2.67-2.15 4.55-4.3 5.65-6.45.78-1.53 1.15-3.06 1.15-4.6 0-2.57-2.72-4.65-4.75-4.65Z" />
                   </svg>
-
                 </div>
 
                 <div className="flex items-center gap-3">
-
                   <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-pink-100 to-purple-100 text-sm font-black text-pink-700">
-                    {review.reviewerName
-                      .charAt(0)
-                      .toUpperCase()}
+                    {review.reviewerName.charAt(0).toUpperCase()}
                   </div>
 
                   <div className="min-w-0">
-
                     <h3 className="truncate text-sm font-black text-slate-900">
                       {review.reviewerName}
                     </h3>
@@ -1117,11 +1016,9 @@ Price: ₹${selected?.price ?? ""}`;
                     <p className="text-xs font-semibold text-slate-400">
                       {review.date}
                     </p>
-
                   </div>
 
                   <div className="ml-auto flex items-center gap-1 rounded-full bg-amber-50 px-2.5 py-1">
-
                     <span className="text-sm font-black text-amber-500">
                       {review.rating.toFixed(1)}
                     </span>
@@ -1134,13 +1031,10 @@ Price: ₹${selected?.price ?? ""}`;
                     >
                       <path d="M12 2.5l2.95 5.98 6.6.96-4.78 4.66 1.13 6.58L12 17.57l-5.9 3.1 1.13-6.58-4.78-4.66 6.6-.96L12 2.5z" />
                     </svg>
-
                   </div>
-
                 </div>
 
                 <div className="mt-5 flex gap-0.5 text-amber-400">
-
                   {[1, 2, 3, 4, 5].map((star) => (
                     <svg
                       key={star}
@@ -1156,7 +1050,6 @@ Price: ₹${selected?.price ?? ""}`;
                       <path d="M12 2.5l2.95 5.98 6.6.96-4.78 4.66 1.13 6.58L12 17.57l-5.9 3.1 1.13-6.58-4.78-4.66 6.6-.96L12 2.5z" />
                     </svg>
                   ))}
-
                 </div>
 
                 <p className="mt-4 text-sm leading-7 text-slate-600">
@@ -1164,7 +1057,6 @@ Price: ₹${selected?.price ?? ""}`;
                 </p>
 
                 <div className="mt-5 flex items-center gap-2 border-t border-slate-100 pt-4">
-
                   <svg
                     viewBox="0 0 24 24"
                     className="h-4 w-4 text-pink-600"
@@ -1177,16 +1069,12 @@ Price: ₹${selected?.price ?? ""}`;
                   <span className="text-xs font-bold text-slate-400">
                     Google review
                   </span>
-
                 </div>
-
               </article>
             ))}
-
           </div>
 
           <div className="mt-8 flex justify-center">
-
             <a
               href="https://maps.app.goo.gl/pnGViXSGMkGe6m5s7"
               target="_blank"
@@ -1194,7 +1082,6 @@ Price: ₹${selected?.price ?? ""}`;
               className="inline-flex items-center gap-2 rounded-full bg-slate-950 px-6 py-3 text-sm font-black text-white shadow-lg transition hover:-translate-y-0.5 hover:bg-slate-800 hover:shadow-xl"
             >
               Read all reviews on Google
-
               <svg
                 viewBox="0 0 24 24"
                 className="h-4 w-4"
@@ -1209,11 +1096,8 @@ Price: ₹${selected?.price ?? ""}`;
                   d="M5 12h14M13 6l6 6-6 6"
                 />
               </svg>
-
             </a>
-
           </div>
-
         </div>
       </section>
 
@@ -1226,15 +1110,10 @@ Price: ₹${selected?.price ?? ""}`;
         className="border-t border-pink-100 bg-gradient-to-b from-white to-pink-50/60"
       >
         <div className="mx-auto max-w-7xl px-4 py-12 md:px-8 md:py-14">
-
           <div className="mb-8 rounded-[2rem] border border-pink-100 bg-white/90 p-6 shadow-xl shadow-pink-100/50 backdrop-blur md:p-8">
-
             <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-
               <div className="flex items-start gap-4">
-
                 <div className="relative flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-br from-pink-50 to-purple-50 shadow-md ring-1 ring-pink-100">
-
                   <Image
                     src="/images/logo.png"
                     alt={`${shopName} logo`}
@@ -1242,11 +1121,9 @@ Price: ₹${selected?.price ?? ""}`;
                     sizes="56px"
                     className="object-contain p-1"
                   />
-
                 </div>
 
                 <div>
-
                   <p className="text-xs font-black uppercase tracking-[0.2em] text-pink-600">
                     Contact Us
                   </p>
@@ -1259,21 +1136,16 @@ Price: ₹${selected?.price ?? ""}`;
                     Contact us for school events, annual functions, parties,
                     competitions and bulk requirements.
                   </p>
-
                 </div>
-
               </div>
 
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:min-w-[560px]">
-
                 {/* CALL */}
                 <a
                   href={`tel:${sellerPhone}`}
                   className="group flex items-center gap-3 rounded-2xl border border-slate-100 bg-slate-50 px-4 py-3 transition hover:-translate-y-0.5 hover:border-green-200 hover:bg-green-50"
                 >
-
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-green-100 text-green-700">
-
                     <svg
                       viewBox="0 0 24 24"
                       className="h-5 w-5"
@@ -1288,11 +1160,9 @@ Price: ₹${selected?.price ?? ""}`;
                         d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.33 1.78.62 2.63a2 2 0 0 1-.45 2.11L8 9.73a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.85.29 1.73.5 2.63.62A2 2 0 0 1 22 16.92Z"
                       />
                     </svg>
-
                   </span>
 
                   <span className="min-w-0">
-
                     <span className="block text-xs font-bold text-slate-500">
                       Call us
                     </span>
@@ -1300,9 +1170,7 @@ Price: ₹${selected?.price ?? ""}`;
                     <span className="block truncate text-sm font-black text-slate-900 group-hover:text-green-700">
                       {sellerPhone}
                     </span>
-
                   </span>
-
                 </a>
 
                 {/* WHATSAPP */}
@@ -1312,9 +1180,7 @@ Price: ₹${selected?.price ?? ""}`;
                   rel="noreferrer"
                   className="group flex items-center gap-3 rounded-2xl border border-slate-100 bg-slate-50 px-4 py-3 transition hover:-translate-y-0.5 hover:border-emerald-200 hover:bg-emerald-50"
                 >
-
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700">
-
                     <svg
                       viewBox="0 0 24 24"
                       className="h-5 w-5"
@@ -1334,11 +1200,9 @@ Price: ₹${selected?.price ?? ""}`;
                         d="M8.6 8.7c.2-.45.42-.46.78-.47h.48c.2 0 .39.07.49.3l.66 1.55c.1.22.08.4-.08.58l-.5.58c-.13.14-.16.3-.07.47.3.58 1.12 1.55 2.2 2.12.18.1.33.08.46-.07l.55-.65c.15-.18.34-.22.56-.12l1.49.7c.23.1.3.3.27.53-.1.72-.67 1.28-1.36 1.47-.47.13-1.1.08-1.92-.23-1.07-.4-2.35-1.25-3.6-2.5-1.25-1.25-2.1-2.53-2.5-3.6-.3-.82-.36-1.45-.23-1.92.11-.41.33-.66.51-.69Z"
                       />
                     </svg>
-
                   </span>
 
                   <span className="min-w-0">
-
                     <span className="block text-xs font-bold text-slate-500">
                       WhatsApp us
                     </span>
@@ -1346,9 +1210,7 @@ Price: ₹${selected?.price ?? ""}`;
                     <span className="block truncate text-sm font-black text-slate-900 group-hover:text-emerald-700">
                       Chat with us on WhatsApp
                     </span>
-
                   </span>
-
                 </a>
 
                 {/* EMAIL */}
@@ -1356,9 +1218,7 @@ Price: ₹${selected?.price ?? ""}`;
                   href={`mailto:${sellerEmail}`}
                   className="group flex items-center gap-3 rounded-2xl border border-slate-100 bg-slate-50 px-4 py-3 transition hover:-translate-y-0.5 hover:border-purple-200 hover:bg-purple-50"
                 >
-
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-purple-100 text-purple-700">
-
                     <svg
                       viewBox="0 0 24 24"
                       className="h-5 w-5"
@@ -1378,11 +1238,9 @@ Price: ₹${selected?.price ?? ""}`;
                         d="m22 6-10 7L2 6"
                       />
                     </svg>
-
                   </span>
 
                   <span className="min-w-0">
-
                     <span className="block text-xs font-bold text-slate-500">
                       Email us
                     </span>
@@ -1390,9 +1248,7 @@ Price: ₹${selected?.price ?? ""}`;
                     <span className="block truncate text-sm font-black text-slate-900 group-hover:text-purple-700">
                       {sellerEmail}
                     </span>
-
                   </span>
-
                 </a>
 
                 {/* MAPS */}
@@ -1402,9 +1258,7 @@ Price: ₹${selected?.price ?? ""}`;
                   rel="noreferrer"
                   className="group flex items-center gap-3 rounded-2xl border border-slate-100 bg-slate-50 px-4 py-3 transition hover:-translate-y-0.5 hover:border-pink-200 hover:bg-pink-50"
                 >
-
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-pink-100 text-pink-700 shadow-sm">
-
                     <svg
                       viewBox="0 0 24 24"
                       className="h-5 w-5"
@@ -1418,17 +1272,11 @@ Price: ₹${selected?.price ?? ""}`;
                         strokeLinejoin="round"
                         d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"
                       />
-                      <circle
-                        cx="12"
-                        cy="10"
-                        r="2.5"
-                      />
+                      <circle cx="12" cy="10" r="2.5" />
                     </svg>
-
                   </span>
 
                   <span className="min-w-0">
-
                     <span className="block text-xs font-bold text-slate-500">
                       Find us on Maps
                     </span>
@@ -1436,14 +1284,12 @@ Price: ₹${selected?.price ?? ""}`;
                     <span className="block truncate text-sm font-black text-slate-900 group-hover:text-pink-600">
                       Open in Google Maps
                     </span>
-
                   </span>
 
                   <span
                     className="text-slate-400 transition group-hover:translate-x-1 group-hover:text-pink-600"
                     aria-hidden="true"
                   >
-
                     <svg
                       viewBox="0 0 24 24"
                       className="h-5 w-5"
@@ -1457,27 +1303,20 @@ Price: ₹${selected?.price ?? ""}`;
                         d="M5 12h14M13 6l6 6-6 6"
                       />
                     </svg>
-
                   </span>
-
                 </a>
-
               </div>
-
             </div>
           </div>
 
           {/* FOOTER LINKS */}
           <div className="grid gap-8 md:grid-cols-2">
-
             <div>
-
               <h3 className="text-xs font-black uppercase tracking-[0.2em] text-pink-600">
                 Browse
               </h3>
 
               <div className="mt-4 space-y-3 text-sm font-semibold text-slate-600">
-
                 <button
                   type="button"
                   onClick={() => {
@@ -1499,24 +1338,19 @@ Price: ₹${selected?.price ?? ""}`;
                     resetFilters();
 
                     setTimeout(() => {
-                      document
-                        .getElementById("catalog")
-                        ?.scrollIntoView({
-                          behavior: "smooth",
-                        });
+                      document.getElementById("catalog")?.scrollIntoView({
+                        behavior: "smooth",
+                      });
                     }, 100);
                   }}
                   className="block transition hover:translate-x-1 hover:text-pink-600"
                 >
                   Dress Catalog
                 </button>
-
               </div>
-
             </div>
 
             <div>
-
               <h3 className="text-xs font-black uppercase tracking-[0.2em] text-pink-600">
                 Need help?
               </h3>
@@ -1529,14 +1363,11 @@ Price: ₹${selected?.price ?? ""}`;
               <p className="mt-3 text-xs font-semibold text-slate-400">
                 Quick response for school events and bulk orders.
               </p>
-
             </div>
-
           </div>
 
           {/* COPYRIGHT */}
           <div className="mt-10 flex flex-col gap-3 border-t border-pink-100 pt-5 text-center text-xs text-slate-400 sm:flex-row sm:items-center sm:justify-between sm:text-left">
-
             <span>
               &#169; {new Date().getFullYear()} {shopName}. All rights reserved.
             </span>
@@ -1544,9 +1375,7 @@ Price: ₹${selected?.price ?? ""}`;
             <span className="font-semibold text-slate-400">
               Made for memorable celebrations &#10024;
             </span>
-
           </div>
-
         </div>
       </footer>
 
@@ -1554,20 +1383,12 @@ Price: ₹${selected?.price ?? ""}`;
       {selectedDress && (
         <DressDetailsModal
           dress={selectedDress}
-          selectedSize={
-            selectedSizeFor(selectedDress)?.size ?? ""
-          }
-          onSizeChange={(size) =>
-            updateSize(
-              selectedDress.id,
-              size,
-            )
-          }
+          selectedSize={selectedSizeFor(selectedDress)?.size ?? ""}
+          onSizeChange={(size) => updateSize(selectedDress.id, size)}
           onClose={() => setSelectedDress(null)}
           contactLinks={links(selectedDress)}
         />
       )}
-
     </main>
   );
 }

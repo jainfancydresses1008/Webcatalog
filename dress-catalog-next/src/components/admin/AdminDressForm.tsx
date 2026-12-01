@@ -172,7 +172,7 @@ export default function AdminDressForm({ createDressAction, categories }: Props)
               htmlFor="prices"
               className="mb-2 block text-sm font-black text-slate-700"
             >
-              Selling Rate <span className="text-emerald-600">(Customer Price)</span>
+              Selling Price <span className="text-emerald-600">(Customer Price)</span>
             </label>
             <input
               id="prices"
@@ -183,12 +183,12 @@ export default function AdminDressForm({ createDressAction, categories }: Props)
               className="w-full rounded-2xl border border-emerald-200 bg-emerald-50/50 p-3.5 text-slate-900 outline-none focus:border-emerald-500 focus:bg-white focus:ring-4 focus:ring-emerald-100"
             />
             <p className="mt-2 text-xs font-medium text-slate-400">
-              Enter one selling rate for each size, in the same order.
+              Enter one selling price for each size, in the same order.
             </p>
           </div>
 
           <p className="text-xs font-semibold text-amber-600 md:col-span-2">
-            Purchase Rate = your cost. Selling Rate = customer price. Keep both lists in the same order as the sizes.
+            Purchase Rate = your cost. Selling Price = customer price. Keep both lists in the same order as the sizes.
           </p>
         </div>
       </section>

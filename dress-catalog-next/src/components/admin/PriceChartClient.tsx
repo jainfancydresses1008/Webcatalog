@@ -169,7 +169,7 @@ export default function PriceChartClient({ dresses }: { dresses: PriceChartDress
 
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 px-4 py-4 md:px-5">
           <div>
-            <p className="text-sm font-black text-slate-900">Price overview</p>
+            <p className="text-sm font-black text-slate-900">Selling Price overview</p>
             <p className="text-xs font-semibold text-slate-500">Showing the highest applicable size for each dress. Select a row to view all size rates.</p>
           </div>
           <p className="text-sm font-black text-slate-500">{displayRows.length} dress{displayRows.length === 1 ? "" : "es"}</p>
@@ -183,7 +183,7 @@ export default function PriceChartClient({ dresses }: { dresses: PriceChartDress
                 <th className="whitespace-nowrap px-4 py-4 font-black">Dress</th>
                 <th className="whitespace-nowrap px-4 py-4 font-black">Highest Size</th>
                 <th className="whitespace-nowrap px-4 py-4 font-black">Purchase Rate</th>
-                <th className="whitespace-nowrap px-4 py-4 font-black">Selling Rate</th>
+                <th className="whitespace-nowrap px-4 py-4 font-black">Selling Price</th>
                 <th className="whitespace-nowrap px-4 py-4 font-black">Status</th>
               </tr>
             </thead>
@@ -273,7 +273,7 @@ export default function PriceChartClient({ dresses }: { dresses: PriceChartDress
                     <tr>
                       <th className="whitespace-nowrap px-4 py-3 font-black">Size</th>
                       <th className="whitespace-nowrap px-4 py-3 font-black">Purchase Rate</th>
-                      <th className="whitespace-nowrap px-4 py-3 font-black">Selling Rate</th>
+                      <th className="whitespace-nowrap px-4 py-3 font-black">Selling Price</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">

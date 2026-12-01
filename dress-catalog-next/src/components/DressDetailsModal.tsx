@@ -226,7 +226,7 @@ export default function DressDetailsModal({
 
             <div className="mt-5 rounded-2xl bg-pink-50 p-4">
               <p className="text-xs font-bold uppercase tracking-wider text-pink-600">
-                Price
+                Selling Price
               </p>
               <p className="mt-1 text-3xl font-black text-slate-950">
                 ₹{selectedSizeData?.price ?? "—"}
