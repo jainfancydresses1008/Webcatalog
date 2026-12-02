@@ -7,6 +7,8 @@ import type { CategoryDto, DressDto } from "@/lib/dress-types";
 import DressCard from "./DressCard";
 import DressDetailsModal from "./DressDetailsModal";
 import type { SearchSuggestion } from "./SearchFilters";
+import Link from "next/link";
+import { categorySlug } from "@/lib/category-slug";
 
 type Props = {
   dresses: DressDto[];
@@ -577,7 +579,7 @@ Selling Price: ₹${selected?.price ?? ""}`;
     px-5 py-2 shadow-sm"
                 >
                   <p className="whitespace-nowrap text-center text-sm font-bold tracking-wide text-pink-700 md:text-base">
-                    ✨ Dresses on Rent Starting at
+                    ✨ Dresses also available on Rent Starting from
                     <span className="ml-2 text-xl font-black text-pink-600">
                       ₹250
                     </span>
@@ -654,7 +656,23 @@ Selling Price: ₹${selected?.price ?? ""}`;
                   ))}
                 </div>
               )}
-
+              {/* SEO CATEGORY LINKS */}
+              {categoryRecords.length > 0 && (
+                <nav
+                  className="mx-auto mt-6 flex max-w-5xl flex-wrap justify-center gap-x-4 gap-y-2 text-sm"
+                  aria-label="Browse fancy dress categories"
+                >
+                  {categoryRecords.map((category) => (
+                    <Link
+                      key={`seo-category-${category.id}`}
+                      href={`/fancy-dresses/${categorySlug(category.name)}`}
+                      className="text-slate-600 underline decoration-slate-300 underline-offset-4 transition-colors hover:text-pink-600"
+                    >
+                      {category.name} Fancy Dress
+                    </Link>
+                  ))}
+                </nav>
+              )}
               {/* CATEGORY PAGINATION */}
               {totalPages > 1 && (
                 <nav
