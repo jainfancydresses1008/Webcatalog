@@ -4,6 +4,7 @@ import { prisma } from "@/lib/prisma";
 import { categorySlug } from "@/lib/category-slug";
 import { dressSlug } from "@/lib/dress-slug";
 import DressDetailsPageClient from "@/components/DressDetailsPageClient";
+import { limitMetaDescription } from "@/lib/seo";
 
 const SITE_URL = "https://www.jainfancydresses.in";
 
@@ -21,7 +22,7 @@ async function getDress(slug: string) {
     include: {
       categoryRef: true,
       sizes: {
-        select: { id: true, size: true, price: true, purchasePrice: true, },
+        select: { id: true, size: true, price: true, purchasePrice: true },
         orderBy: { id: "asc" },
       },
       images: {
@@ -54,13 +55,15 @@ export async function generateMetadata({
     };
   }
 
-  const title = `${dress.characterName} Fancy Dress Costume for Kids`;
+  const title = `${dress.characterName} Fancy Dress for Kids`;
   const context = [dress.categoryRef.name, dress.subcategory]
     .filter((value): value is string => Boolean(value?.trim()))
     .join(" | ");
-  const description = dress.description?.trim()
-    ? `${dress.description.trim()}${context ? ` Browse this ${context.toLowerCase()} fancy dress costume for kids from Jain Fancy Dresses.` : " Browse this fancy dress costume for kids from Jain Fancy Dresses."}`
-    : `${dress.characterName} fancy dress costume for kids${context ? ` in ${context.toLowerCase()}` : ""} from Jain Fancy Dresses. Suitable for school events, fancy dress competitions, cultural programs, dance performances and special occasions.`;
+  const description = limitMetaDescription(
+    dress.description?.trim()
+      ? `${dress.description.trim()} Explore this ${context.toLowerCase()} costume for kids at Jain Fancy Dresses.`
+      : `${dress.characterName} costume for kids. Explore this ${context.toLowerCase()} fancy dress for school events, competitions and special occasions at Jain Fancy Dresses.`,
+  );
   const canonical = `${SITE_URL}/dresses/${slug}`;
   const mainImage =
     dress.images.find((image) => image.isMain) ?? dress.images[0];

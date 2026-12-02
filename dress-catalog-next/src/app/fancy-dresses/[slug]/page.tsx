@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { categorySlug } from "@/lib/category-slug";
 import { dressSlug } from "@/lib/dress-slug";
+import { limitMetaDescription } from "@/lib/seo";
 
 const SITE_URL = "https://www.jainfancydresses.in";
 
@@ -47,7 +48,7 @@ export async function generateMetadata({
     };
   }
 
-  const title = `${category.name} Fancy Dress Costumes for Kids`;
+  const title = `${category.name} Fancy Dress for Kids`;
   const categoryNames = category.dresses
     .slice(0, 3)
     .map((dress) => dress.characterName.trim())
@@ -55,9 +56,11 @@ export async function generateMetadata({
   const examples = categoryNames.length
     ? ` Includes ${categoryNames.join(", ")}.`
     : "";
-  const description = category.description?.trim()
-    ? `${category.description.trim()} Browse ${category.name.toLowerCase()} fancy dress costumes for kids from Jain Fancy Dresses.${examples}`
-    : `Browse ${category.name.toLowerCase()} fancy dress costumes for kids from Jain Fancy Dresses. Suitable for school events, fancy dress competitions, cultural programs, dance performances, annual functions and special occasions.${examples}`;
+  const description = limitMetaDescription(
+    category.description?.trim()
+      ? `${category.description.trim()} Explore ${category.name} fancy dress costumes for kids at Jain Fancy Dresses.`
+      : `Explore ${category.name} fancy dress costumes for kids at Jain Fancy Dresses. Suitable for school events, competitions, cultural programs and special occasions.`,
+  );
   const canonical = `${SITE_URL}/fancy-dresses/${categorySlug(category.name)}`;
   const mainImage = category.dresses[0]?.images[0];
 

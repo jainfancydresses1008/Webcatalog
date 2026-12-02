@@ -194,9 +194,9 @@ export default function DressDetailsModal({
               {dress.subcategory ? ` · ${dress.subcategory}` : ""}
             </p>
 
-            <h2 className="mt-2 pr-10 text-3xl font-black tracking-tight text-slate-950 sm:text-4xl">
+            <h1 className="mt-2 pr-10 text-3xl font-black tracking-tight text-slate-950 sm:text-4xl">
               {dress.characterName}
-            </h2>
+            </h1>
 
             <p className="mt-4 whitespace-pre-line text-sm leading-6 text-slate-600">
               {dress.description}

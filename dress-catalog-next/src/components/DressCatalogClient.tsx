@@ -591,9 +591,9 @@ Selling Price: ₹${selected?.price ?? ""}`;
                 </p>
 
                 {/* MAIN HEADING */}
-                <h2 className="mt-1 text-3xl font-black tracking-tight text-slate-950 md:text-4xl">
+                <h1 className="mt-1 text-3xl font-black tracking-tight text-slate-950 md:text-4xl">
                   Browse by category
-                </h2>
+                </h1>
 
                 {/* DESCRIPTION */}
                 <p className="mx-auto mt-3 max-w-2xl text-sm text-slate-500 md:text-base">
