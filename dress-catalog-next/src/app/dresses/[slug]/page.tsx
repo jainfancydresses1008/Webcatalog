@@ -134,7 +134,6 @@ export default async function DressPage({
           highPrice: Math.max(...prices),
           priceCurrency: "INR",
           offerCount: prices.length,
-          availability: "https://schema.org/InStock",
         }
       : null;
 
@@ -192,12 +191,10 @@ export default async function DressPage({
 
   return (
     <>
-      {productOffers && (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(dressJsonLd) }}
-        />
-      )}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(dressJsonLd) }}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
